@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Student List</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+<h2>Student List</h2>
+{% for student in students %}
+<p>
+  {{ student.name }} - {{ student.course }}
+  <a href="{% url 'update' student.id %}">Edit</a>
+  <a href="{% url 'delete' student.id %}">Delete</a>
+</p>
+{% endfor %}
+</body>
+</html>
